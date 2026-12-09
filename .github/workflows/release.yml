@@ -18,8 +18,8 @@ jobs:
       - name: Build ZIP file
         run: |
           mkdir -p build/layout
-          cp src/*.hda build/layout/
-          cp src/*.json build/
+          cp houdini/*.hda build/layout/
+          cp houdini/*.json build/
           cd build
           zip -r ../layout-${{ github.ref_name }}.zip .
 

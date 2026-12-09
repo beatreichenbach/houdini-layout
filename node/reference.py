@@ -20,7 +20,6 @@ def create_references() -> None:
     if stage is None:
         return
 
-    root_layer_id = stage.GetRootLayer().identifier
     created_references = []
 
     primitives_parm = cast(hou.Parm, parent.parm('primitives'))
@@ -50,7 +49,9 @@ def create_references() -> None:
             # Create reference
             destination_prim = stage.DefinePrim(destination_path)
             references = destination_prim.GetReferences()
-            references.AddReference(root_layer_id, Sdf.Path(source_path))
+            if not references.AddInternalReference(Sdf.Path(source_path)):
+                node.addWarning(f'Could not reference {source_path}.')
+                continue
             created_references.append(destination_path)
 
             # Bind Materials
